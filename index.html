@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Depressed Alcoholic Name?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥃</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&family=Archivo:wght@400;600;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0c0a;
+    --wood: #221a12;
+    --wood-edge: #33271a;
+    --neon-blue: #7fe9ff;
+    --neon-amber: #ffb454;
+    --paper: #f6f1e5;
+    --paper-ink: #2a2118;
+    --muted: #a3937f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Archivo", system-ui, sans-serif;
+    color: var(--muted);
+    background:
+      radial-gradient(60vw 40vh at 50% 8%, rgba(255, 180, 84, 0.10), transparent 70%),
+      radial-gradient(90vw 70vh at 50% 110%, rgba(0, 0, 0, 0.6), transparent 60%),
+      var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 40px;
+    min-height: 100vh;
+  }
+
+  main {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ---------- Neon sign ---------- */
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .sign {
+    text-align: center;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .sign .script {
+    font-family: "Mr Dafoe", cursive;
+    font-size: clamp(34px, 7vw, 52px);
+    color: var(--neon-blue);
+    text-shadow:
+      0 0 6px rgba(127, 233, 255, 0.9),
+      0 0 18px rgba(127, 233, 255, 0.55),
+      0 0 42px rgba(127, 233, 255, 0.30);
+    display: block;
+    transform: rotate(-2deg);
+  }
+
+  .sign .caps {
+    display: block;
+    font-weight: 900;
+    font-size: clamp(30px, 8vw, 58px);
+    letter-spacing: 0.04em;
+    color: var(--neon-amber);
+    text-transform: uppercase;
+    margin: 6px 0 2px;
+    text-shadow:
+      0 0 5px rgba(255, 180, 84, 0.9),
+      0 0 16px rgba(255, 180, 84, 0.5),
+      0 0 40px rgba(255, 140, 40, 0.35);
+  }
+
+  /* the word "DEPRESSED" flickers like a dying tube */
+  .flicker { animation: flicker 6s infinite; }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    41% { opacity: 1; }
+    42% { opacity: 0.35; }
+    43% { opacity: 1; }
+    45% { opacity: 0.2; }
+    46% { opacity: 1; }
+    72% { opacity: 1; }
+    73% { opacity: 0.4; }
+    74% { opacity: 1; }
+  }
+
+  .tagline {
+    margin-top: 18px;
+    font-size: 14px;
+    text-align: center;
+    max-width: 46ch;
+    line-height: 1.5;
+  }
+
+  /* ---------- Bar-top form ---------- */
+
+  .bar {
+    margin-top: 34px;
+    width: 100%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 7px),
+      linear-gradient(180deg, var(--wood-edge), var(--wood) 14%);
+    border: 1px solid #3c2e1e;
+    border-radius: 14px;
+    padding: 26px 24px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .fields { display: flex; gap: 14px; }
+
+  .field { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+
+  label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input {
+    font-family: inherit;
+    font-size: 17px;
+    color: #f0e6d6;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #46372399;
+    border-radius: 8px;
+    padding: 12px 14px;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input::placeholder { color: #6d5f4d; }
+
+  input:focus-visible {
+    outline: none;
+    border-color: var(--neon-amber);
+    box-shadow: 0 0 0 3px rgba(255, 180, 84, 0.18), 0 0 14px rgba(255, 180, 84, 0.25);
+  }
+
+  .fields.nudge { animation: nudge 0.35s; }
+
+  @keyframes nudge {
+    20% { transform: translateX(-6px); }
+    45% { transform: translateX(5px); }
+    70% { transform: translateX(-3px); }
+  }
+
+  button.go {
+    margin-top: 18px;
+    width: 100%;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1c1206;
+    background: linear-gradient(180deg, #ffc774, var(--neon-amber));
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(255, 180, 84, 0.30);
+    transition: transform 0.1s, box-shadow 0.15s, opacity 0.15s;
+  }
+
+  button.go:hover:not(:disabled) { box-shadow: 0 0 34px rgba(255, 180, 84, 0.5); transform: translateY(-1px); }
+  button.go:active:not(:disabled) { transform: translateY(1px); }
+  button.go:disabled { opacity: 0.55; cursor: wait; }
+  button.go:focus-visible { outline: 2px solid var(--neon-blue); outline-offset: 3px; }
+
+  .status {
+    margin-top: 14px;
+    min-height: 20px;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    color: #c4b49c;
+  }
+
+  /* ---------- Receipt ---------- */
+
+  .receipt-zone {
+    margin-top: 34px;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .receipt {
+    width: 100%;
+    background: var(--paper);
+    color: var(--paper-ink);
+    font-family: "Courier Prime", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 22px 22px 8px;
+    transform: rotate(-0.6deg);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .receipt.printing { animation: print 1.4s steps(16) both; }
+
+  @keyframes print {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  .receipt .r-center { text-align: center; }
+  .receipt .r-title { font-weight: 700; letter-spacing: 0.08em; }
+  .receipt .r-small { font-size: 12px; }
+
+  .receipt hr {
+    border: none;
+    border-top: 2px dashed #b9ad98;
+    margin: 12px 0;
+  }
+
+  .receipt .r-label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .receipt .r-name {
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+    padding: 2px 0 4px;
+  }
+
+  .row { display: flex; align-items: baseline; font-size: 13px; }
+  .row .dots { flex: 1; border-bottom: 2px dotted #b9ad98; margin: 0 6px; transform: translateY(-3px); }
+
+  .tear {
+    width: 100%;
+    max-width: 380px;
+    height: 16px;
+    transform: rotate(-0.6deg);
+    background:
+      linear-gradient(45deg, transparent 33.333%, var(--paper) 33.333%, var(--paper) 66.667%, transparent 66.667%),
+      linear-gradient(-45deg, transparent 33.333%, var(--paper) 33.333%, var(--paper) 66.667%, transparent 66.667%);
+    background-size: 16px 32px;
+    background-position: 0 -16px;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+  }
+
+  .deadpan {
+    margin-top: 22px;
+    font-size: 15px;
+    text-align: center;
+    color: #d8c9b2;
+    min-height: 22px;
+  }
+
+  footer {
+    margin-top: auto;
+    padding-top: 48px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #6d5f4d;
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 480px) {
+    .fields { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flicker { animation: none; }
+    .receipt.printing { animation: none; }
+    .fields.nudge { animation: none; }
+    button.go, input { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">The Last Call Quiz Co. &middot; Est. 2:47 AM</p>
+
+  <h1 class="sign">
+    <span class="script">what's your</span>
+    <span class="caps"><span class="flicker">depressed</span> alcoholic</span>
+    <span class="script">name?</span>
+  </h1>
+
+  <p class="tagline">Our proprietary algorithm cross-references over 40,000 data points, sad country songs, and one very tired bartender. Results are final.</p>
+
+  <section class="bar" aria-label="Name generator">
+    <div class="fields" id="fields">
+      <div class="field">
+        <label for="first">First name</label>
+        <input id="first" type="text" placeholder="Old" autocomplete="off" maxlength="40">
+      </div>
+      <div class="field">
+        <label for="last">Last name</label>
+        <input id="last" type="text" placeholder="Fashioned" autocomplete="off" maxlength="40">
+      </div>
+    </div>
+    <button class="go" id="go" type="button">Generate my name</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="receipt-zone" id="receiptZone" hidden aria-live="polite">
+    <div class="receipt" id="receipt">
+      <p class="r-center r-title">THE LAST CALL ALGORITHM&trade;</p>
+      <p class="r-center r-small">truth served neat since 2:47 AM</p>
+      <hr>
+      <div class="row"><span>ORDER <span id="orderNum">#0001</span></span><span class="dots"></span><span>SEAT: end of bar</span></div>
+      <hr>
+      <p class="r-label">Your depressed alcoholic name:</p>
+      <p class="r-name" id="resultName"></p>
+      <hr>
+      <div class="row"><span>name entered</span><span class="dots"></span><span id="echo1"></span></div>
+      <div class="row"><span>name generated</span><span class="dots"></span><span id="echo2"></span></div>
+      <div class="row"><span>difference</span><span class="dots"></span><span>none</span></div>
+      <div class="row"><span>accuracy</span><span class="dots"></span><span>100%</span></div>
+      <hr>
+      <div class="row"><span>refunds</span><span class="dots"></span><span>no</span></div>
+      <p class="r-small r-center" style="margin-top:10px;">* retain for tax purposes</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+    <p class="deadpan" id="deadpan"></p>
+  </section>
+
+  <footer>100% scientific &middot; results final &middot; please share responsibly</footer>
+</main>
+
+<script>
+  const first = document.getElementById("first");
+  const last = document.getElementById("last");
+  const go = document.getElementById("go");
+  const fields = document.getElementById("fields");
+  const statusEl = document.getElementById("status");
+  const zone = document.getElementById("receiptZone");
+  const receipt = document.getElementById("receipt");
+  const resultName = document.getElementById("resultName");
+  const echo1 = document.getElementById("echo1");
+  const echo2 = document.getElementById("echo2");
+  const orderNum = document.getElementById("orderNum");
+  const deadpanEl = document.getElementById("deadpan");
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const loadingLines = [
+    "Consulting the bottom of a bottle\u2026",
+    "Cross-referencing sad country songs\u2026",
+    "Interviewing the bartender\u2026",
+    "Checking the jukebox for clues\u2026",
+    "Carbon-dating your last good decision\u2026",
+    "Running the numbers\u2026 they're not great\u2026",
+    "Staring into the middle distance\u2026",
+    "Polishing the same glass for the third time\u2026"
+  ];
+
+  const deadpanLines = [
+    "Huh. What are the odds.",
+    "Ran it again. Same result.",
+    "The algorithm has never been wrong.",
+    "We rebooted the machine. Still you.",
+    "It's you. It was always you."
+  ];
+
+  let runs = 0;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function pickThree() {
+    const pool = [...loadingLines];
+    const out = [];
+    for (let i = 0; i < 3; i++) {
+      out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    return out;
+  }
+
+  async function generate() {
+    const fullName = [first.value.trim(), last.value.trim()].filter(Boolean).join(" ");
+
+    if (!fullName) {
+      fields.classList.remove("nudge");
+      void fields.offsetWidth; // restart animation
+      fields.classList.add("nudge");
+      statusEl.textContent = "Type a name first. We can't work with nothing.";
+      return;
+    }
+
+    go.disabled = true;
+    zone.hidden = true;
+    deadpanEl.textContent = "";
+
+    const stepDelay = reduced ? 150 : 800;
+    for (const line of pickThree()) {
+      statusEl.textContent = line;
+      await sleep(stepDelay);
+    }
+    statusEl.textContent = "";
+
+    resultName.textContent = fullName;
+    echo1.textContent = fullName;
+    echo2.textContent = fullName;
+    runs += 1;
+    orderNum.textContent = "#" + String(runs).padStart(4, "0");
+
+    zone.hidden = false;
+    receipt.classList.remove("printing");
+    void receipt.offsetWidth; // restart print animation
+    receipt.classList.add("printing");
+
+    const wait = reduced ? 0 : 1200;
+    setTimeout(() => {
+      deadpanEl.textContent = deadpanLines[Math.min(runs - 1, deadpanLines.length - 1)];
+    }, wait);
+
+    go.textContent = "Run it again";
+    go.disabled = false;
+  }
+
+  go.addEventListener("click", generate);
+  [first, last].forEach((el) =>
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") generate();
+    })
+  );
+</script>
+</body>
+</html>
